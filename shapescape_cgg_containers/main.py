@@ -41,6 +41,12 @@ all_containers = {}
 
 unknown_block_entity_types = []
 
+# Counts chunks amulet failed to load. If this is nonzero the generated guide is
+# incomplete: it silently omits every container in the unparseable chunks. Most
+# likely cause is a corrupt chunk or a world exported from a Minecraft version
+# newer than the installed amulet-core supports.
+chunk_load_error_count = 0
+
 
 class CGContainersError(Exception):
     pass
@@ -63,6 +69,7 @@ def get_items_from_container(block_entity: BlockEntity) -> dict | str:
 
 
 def read_containers(level: World, dimension: str):
+    global chunk_load_error_count
     local_containers = []
     all_local_containers = []
     total_chunks = len(level.all_chunk_coords(dimension))
@@ -81,6 +88,7 @@ def read_containers(level: World, dimension: str):
             # if a chunk is corrupt, is in an unsupported format or
             # just did not load for some reason this code will run.
             # This error would also catch ChunkDoesNotExist if the previous except block did not exist.
+            chunk_load_error_count += 1
             print("Chunk load error")
         else:
             # if no errors occurred.
@@ -377,6 +385,14 @@ def main():
 
         # close the world
         level.close()
+
+        if chunk_load_error_count > 0:
+            print_red(
+                f"WARN: {chunk_load_error_count} chunk(s) failed to load; the "
+                "content guide may be missing containers from them. The world "
+                "may be corrupt or exported from a Minecraft version newer than "
+                "amulet-core supports (try updating amulet-core)."
+            )
 
         write_local_containers_file()
 

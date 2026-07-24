@@ -1,1 +1,11 @@
+# Run Regolith with Python 3.12 (3.11 also works). amulet-core pulls in
+# amulet-rocksdb, whose wheel coverage changes by version: the latest (1.0.5)
+# publishes wheels only for CPython 3.11 (plus one cp313 manylinux), so on
+# Python 3.12 pip compiles RocksDB from source ("Building wheel for
+# amulet-rocksdb (pyproject.toml): still running...", several minutes). 1.0.4
+# still ships cp311 AND cp312 wheels, so pinning below 1.0.5 keeps the install
+# wheel-only while letting amulet-core stay on the latest release (best Bedrock
+# world-format support). Python 3.13 is not supported yet (numpy 1.x has no
+# cp313 wheel). Drop the amulet-rocksdb pin once it publishes a cp312 wheel again.
 amulet-core~=1.9
+amulet-rocksdb<1.0.5

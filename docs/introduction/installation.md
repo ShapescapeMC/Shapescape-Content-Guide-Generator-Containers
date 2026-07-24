@@ -2,13 +2,15 @@
 # Installation
 
 ## Requirements
-Run Regolith with **Python 3.12** (3.11 also works). The filter depends on
-`amulet-core`, which pulls in `amulet-rocksdb`. The latest `amulet-rocksdb`
-(1.0.5) only publishes wheels for Python 3.11, so on 3.12 pip would compile
-RocksDB from source (a build of several minutes). To avoid that, `amulet-rocksdb`
-is pinned below 1.0.5, which keeps the prebuilt 3.12 wheel while `amulet-core`
-stays on its latest release. Python 3.13 is not supported yet (no `numpy` 1.x
-wheel). See `shapescape_cgg_containers/requirements.txt` for details.
+Run Regolith with **Python 3.11 or 3.12** (3.13 has no `numpy` 1.x wheel). The
+filter depends on `amulet-core`, pinned to `<1.9.36`: version 1.9.36+ adds a
+hard dependency on `amulet-rocksdb`, a large C++ package with no Linux wheel for
+Python 3.12, so `regolith install` would spend 10-20 minutes compiling RocksDB
+from source. 1.9.35 drops that dependency and reads Bedrock worlds through the
+same `amulet-leveldb` backend. On Windows the install is fully prebuilt; on
+Linux the smaller `amulet-leveldb`/`amulet-nbt` extensions still compile from
+source (Amulet ships no Linux wheels for them). See
+`shapescape_cgg_containers/requirements.txt` for details.
 
 ## Steps
 

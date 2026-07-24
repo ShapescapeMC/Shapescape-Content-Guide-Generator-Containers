@@ -1,11 +1,15 @@
-# Run Regolith with Python 3.12 (3.11 also works). amulet-core pulls in
-# amulet-rocksdb, whose wheel coverage changes by version: the latest (1.0.5)
-# publishes wheels only for CPython 3.11 (plus one cp313 manylinux), so on
-# Python 3.12 pip compiles RocksDB from source ("Building wheel for
-# amulet-rocksdb (pyproject.toml): still running...", several minutes). 1.0.4
-# still ships cp311 AND cp312 wheels, so pinning below 1.0.5 keeps the install
-# wheel-only while letting amulet-core stay on the latest release (best Bedrock
-# world-format support). Python 3.13 is not supported yet (numpy 1.x has no
-# cp313 wheel). Drop the amulet-rocksdb pin once it publishes a cp312 wheel again.
-amulet-core~=1.9
-amulet-rocksdb<1.0.5
+# Pinned below 1.9.36 on purpose. amulet-core 1.9.36+ adds a hard dependency on
+# amulet-rocksdb (a large RocksDB C++ build). amulet-rocksdb ships wheels only
+# for a few interpreters -- on Linux only 1.0.5/cp311 and /cp313 -- so on a Linux
+# runner with Python 3.12 there is NO wheel for any version and pip compiles
+# RocksDB from source ("Building wheel for amulet-rocksdb (pyproject.toml):
+# still running...", 10-20 minutes). 1.9.35 does NOT depend on amulet-rocksdb
+# and reads Bedrock worlds through the same amulet-leveldb backend, so nothing
+# this filter uses changes.
+#
+# Caveat: on Linux, amulet-leveldb / amulet-nbt / amulet-mutf8 have no wheels in
+# the required versions either, so they still compile from source -- but those
+# are small and quick next to RocksDB. On Windows every dependency is a prebuilt
+# wheel (no compilation at all). Use Python 3.11 or 3.12 (numpy 1.x has no cp313
+# wheel). Revisit once the Amulet team ships wheels for the current release line.
+amulet-core>=1.9.35,<1.9.36

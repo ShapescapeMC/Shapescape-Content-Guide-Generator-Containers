@@ -44,7 +44,7 @@ unknown_block_entity_types = []
 # Counts chunks amulet failed to load. If this is nonzero the generated guide is
 # incomplete: it silently omits every container in the unparseable chunks. Most
 # likely cause is a corrupt chunk or a world exported from a Minecraft version
-# newer than the installed amulet-core supports.
+# newer than the pinned amulet-core (<1.9.36) supports -- see requirements.txt.
 chunk_load_error_count = 0
 
 
@@ -390,8 +390,8 @@ def main():
             print_red(
                 f"WARN: {chunk_load_error_count} chunk(s) failed to load; the "
                 "content guide may be missing containers from them. The world "
-                "may be corrupt or exported from a Minecraft version newer than "
-                "amulet-core supports (try updating amulet-core)."
+                "may be corrupt, or exported from a Minecraft version newer than "
+                "the pinned amulet-core supports (see requirements.txt)."
             )
 
         write_local_containers_file()
